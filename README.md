@@ -39,11 +39,11 @@ this project is a complete data analytics solution for a retail superstore cover
   <tr>
     <td align="center">
       <b>Conceptual Model</b><br>
-      <img src="SQL%20Queries%20&%20Data%20Model/Conceptual%20Data%20Model.png" width="400"/>
+      <img src="SQL-Queries-and-Data-Model/Conceptual-Data-Model.png" width="400"/>
     </td>
     <td align="center">
       <b>Logical Model</b><br>
-      <img src="SQL%20Queries%20&%20Data%20Model/Logical%20Data%20Model.png" width="450" height="600"/>
+      <img src="SQL-Queries-and-Data-Model/Logical-Data-Model.png" width="450" height="600"/>
     </td>
   </tr>
 </table>
