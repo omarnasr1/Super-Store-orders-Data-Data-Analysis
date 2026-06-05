@@ -53,47 +53,43 @@ this project is a complete data analytics solution for a retail superstore cover
 
 ## 📈 Power BI Dashboards
 The Power BI report provides insights such as:
-- Enrollment trends over time  
-- Loyalty member distribution  
-- Flight activity analysis  
+- Customers performance dashboards  
+- Market performance dashboards
+- SuperStore Sales analysis  
 
 ## Power BI Dashboard Screenshots  
 
 <table align="center">
   <tr>
     <td align="center">
-      <b>Dashboard Home Page</b><br>
-      <img src="PowerBI%20Report/Report%20ScreenShots/Report%20Cover%20Page.png" width="300"/>
+      <b>Sales Analysis</b><br>
+      <img src="Power BI Dashboards/Overview Sales Dashboard.png" width="300"/>
     </td>
     <td align="center">
-      <b>Data Overview</b><br>
-      <img src="PowerBI%20Report/Report%20ScreenShots/Data%20Overview.png" width="300" />
-    </td>
-    <td align="center">
-      <b>Filters Pane</b><br>
-      <img src="PowerBI%20Report/Report%20ScreenShots/Filters%20.png" width="300"/>
+      <b>Sales with high order priority</b><br>
+      <img src="Power BI Dashboards/Sales with high order priority.png" width="300" />
     </td>
   </tr>
   
   <tr>
     <td align="center">
-      <b>Page Navigation</b><br>
-      <img src="PowerBI%20Report/Report%20ScreenShots/Page%20Navigation.png" width="300"/>
+      <b></b>Customer Analysis<br>
+      <img src="Power BI Dashboards/Overview Customers Dashboard.png" width="300"/>
     </td>
     <td align="center">
-      <b>Customers Analysis</b><br>
-      <img src="PowerBI%20Report/Report%20ScreenShots/Customers%20Analysis.png" width="300" />
-    </td>
-    <td align="center">
-      <b>Points Analysis</b><br>
-      <img src="PowerBI%20Report/Report%20ScreenShots/Points%20Analysis.png" width="300"/>
+      <b>Customer sales on segment consumer</b><br>
+      <img src="Power BI Dashboards/Customer sales on segment consumer.png" width="300"/>
     </td>
   </tr>
   
    <tr>
     <td align="center">
-      <b>Emrollment Analysis</b><br>
-      <img src="PowerBI%20Report/Report%20ScreenShots/Enrollment%20Analysis.png" width="300"/>
+      <b>Market Analysis</b><br>
+      <img src="Power BI Dashboards/Overview Markets Dashboard.png" width="300"/>
+    </td>
+     <td align="center">
+      <b>market sales on market canada</b><br>
+      <img src="Power BI Dashboards/market sales on market canada.png" width="300"/>
     </td>
   </tr>
 </table>
