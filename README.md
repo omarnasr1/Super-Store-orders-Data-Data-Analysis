@@ -94,25 +94,19 @@ The Power BI report provides insights such as:
   </tr>
 </table>
 
-## 📐 DAX Measures  
-Some of the key DAX measures implemented in the semantic layer include:  
+##  DAX Measures  
+ Some of DAX measures implemented in the semantic layer include:  
 
 ```DAX
--- Total Flights
-Total Flights = COUNTROWS(FlightsActFact)
+Total Sales:= SUM(DWH_Fact_Sales[sales])
 
--- Total Members
-Total Members = COUNTROWS(EnrollInfoDim)
+Avg Discount:=AVERAGE(DWH_Fact_Sales[discount])
 
--- Average Flights per Member
-Avg Flights per Member = DIVIDE([Total Flights], [Total Members], 0)
+Top Market by Sales:= CALCULATE(MAXX(TOPN(1, VALUES(DWH_Market[market]), SUM(DWH_Fact_Sales[sales]), DESC),DWH_Market[market]))
 
--- Loyalty Points Redemption Rate
-Redemption Rate = DIVIDE([Total Redemptions], [Total Earned Points], 0)
+Loss Orders:=CALCULATE(DISTINCTCOUNT(DWH_Fact_Sales[Order_ID]),DWH_Fact_Sales[profit] < 0)
 
--- Member Duration (Years)
-Member Duration = DATEDIFF(EnrollInfoDim[EnrollmentDate], TODAY(), YEAR)
+Top Customer:= CALCULATE(FIRSTNONBLANK(DWH_Customer[customer_name], 1),TOPN(1, DWH_Customer, [Total Sales], DESC))
+
+Avg Revenue Per Customer:= DIVIDE([Total Sales by Market][Total Sales],DISTINCTCOUNT(DWH_Customer[Customer_ID]))
 ```
-
-## 🙏 Acknowledgment  
-Thank you for taking the time to review this project. I truly appreciate your interest and support.  
