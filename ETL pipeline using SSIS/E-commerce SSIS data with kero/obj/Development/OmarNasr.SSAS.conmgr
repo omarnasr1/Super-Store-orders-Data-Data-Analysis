@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="OmarNasr.SSAS"
+  DTS:DTSID="{7BF625B0-4977-45B0-91B6-BEF814C634C4}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=OmarNasr;Initial Catalog=SSAS;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-E-commerce SSIS data with kero-{7BF625B0-4977-45B0-91B6-BEF814C634C4}OmarNasr.SSAS;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

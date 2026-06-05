@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="OMARNASR_SQLEXPRESS.SSAS"
+  DTS:DTSID="{E544B1C0-91A1-41D9-AE0B-9CC5FA3CB94A}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=OMARNASR\SQLEXPRESS;Initial Catalog=SSAS;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-E-commerce SSIS data with kero-{E544B1C0-91A1-41D9-AE0B-9CC5FA3CB94A}OMARNASR\SQLEXPRESS.SSAS;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

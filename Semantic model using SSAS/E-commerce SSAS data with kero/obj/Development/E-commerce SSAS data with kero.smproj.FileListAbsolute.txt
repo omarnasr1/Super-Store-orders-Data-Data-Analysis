@@ -1,0 +1,8 @@
+D:\NTI\Tech skills\Day19 with kero SSIS\E-commerce SSAS data with kero\E-commerce SSAS data with kero\bin\Model.asdatabase
+D:\NTI\Tech skills\Day19 with kero SSIS\E-commerce SSAS data with kero\E-commerce SSAS data with kero\bin\Model.deploymenttargets
+D:\NTI\Tech skills\Day19 with kero SSIS\E-commerce SSAS data with kero\E-commerce SSAS data with kero\bin\Model.deploymentoptions
+D:\NTI\Tech skills\Day19 with kero SSIS\E-commerce SSAS data with kero\E-commerce SSAS data with kero\obj\Development\E-commerce SSAS data with kero.smproj.AssemblyReference.cache
+D:\NTI\Tech skills\Day19 with kero SSIS\E-commerce SSAS data with kero\E-commerce SSAS data with kero\obj\Development\E-commerce SSAS data with kero.smproj.CoreCompileInputs.cache
+D:\NTI\Tech skills\Day19 with kero SSIS\E-commerce SSAS data with kero\E-commerce SSAS data with kero\obj\Development\Model.asdatabase
+D:\NTI\Tech skills\Day19 with kero SSIS\E-commerce SSAS data with kero\E-commerce SSAS data with kero\obj\Development\Model.deploymentoptions
+D:\NTI\Tech skills\Day19 with kero SSIS\E-commerce SSAS data with kero\E-commerce SSAS data with kero\obj\Development\Model.deploymenttargets

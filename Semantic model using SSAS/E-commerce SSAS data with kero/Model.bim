@@ -1,0 +1,642 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/OmarNasr;SSAS",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "OmarNasr",
+            "database": "SSAS"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "Windows",
+          "kind": "SQL",
+          "path": "omarnasr;SSAS",
+          "Username": "OMARNASR\\OmarNasr",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Measures_Calculated",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Dummy",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Dummy]"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CalculatedTable 1",
+            "source": {
+              "type": "calculated",
+              "expression": "ROW(\"Dummy\", 1)"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Profit",
+            "expression": " SUM(DWH_Fact_Sales[profit])"
+          },
+          {
+            "name": "Total Sales",
+            "expression": " SUM(DWH_Fact_Sales[sales])"
+          },
+          {
+            "name": "Total Orders",
+            "expression": " DISTINCTCOUNT(DWH_Fact_Sales[Order_ID])"
+          },
+          {
+            "name": "Avg Discount",
+            "expression": "AVERAGE(DWH_Fact_Sales[discount])"
+          },
+          {
+            "name": "Avg Order Value",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    SUM(DWH_Fact_Sales[sales]),",
+              "    DISTINCTCOUNT(DWH_Fact_Sales[Order_ID]),",
+              "    0",
+              ")"
+            ]
+          },
+          {
+            "name": "Profit Margin",
+            "expression": [
+              " ",
+              "FORMAT(",
+              "    DIVIDE(",
+              "        SUM(DWH_Fact_Sales[profit]),",
+              "        SUM(DWH_Fact_Sales[sales]),",
+              "        0",
+              "    ) * 100,",
+              "    \"0.00\"",
+              ") & \"%\""
+            ]
+          },
+          {
+            "name": "Shipping Cost Ratio %",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    SUM(DWH_Fact_Sales[shipping_cost]),",
+              "    SUM(DWH_Fact_Sales[sales]),",
+              "    0",
+              ") * 100"
+            ]
+          },
+          {
+            "name": "Loss Orders",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    DISTINCTCOUNT(DWH_Fact_Sales[Order_ID]),",
+              "    DWH_Fact_Sales[profit] < 0",
+              ")"
+            ]
+          },
+          {
+            "name": "Top Customer",
+            "expression": [
+              " ",
+              "CALCULATE(",
+              "    FIRSTNONBLANK(DWH_Customer[customer_name], 1),",
+              "    TOPN(1, DWH_Customer, [Total Sales], DESC)",
+              ")"
+            ]
+          },
+          {
+            "name": "Avg Revenue Per Customer",
+            "expression": [
+              " ",
+              "DIVIDE(",
+              "    [Total Sales],",
+              "    DISTINCTCOUNT(DWH_Customer[Customer_ID])",
+              ")"
+            ]
+          },
+          {
+            "name": "Avg Profit Per Customer",
+            "expression": [
+              " ",
+              "DIVIDE(",
+              "    [Total Profit],",
+              "    DISTINCTCOUNT(DWH_Customer[Customer_ID])",
+              ")"
+            ]
+          },
+          {
+            "name": "Active Customers",
+            "expression": [
+              " ",
+              "DISTINCTCOUNT(DWH_Customer[Customer_ID])"
+            ]
+          },
+          {
+            "name": "Top Market by Sales",
+            "expression": [
+              " ",
+              "CALCULATE(",
+              "    MAXX(",
+              "        TOPN(1, VALUES(DWH_Market[market]), SUM(DWH_Fact_Sales[sales]), DESC),",
+              "        DWH_Market[market]",
+              "    )",
+              ")"
+            ]
+          },
+          {
+            "name": "Top Region by Profit",
+            "expression": [
+              " ",
+              "CALCULATE(",
+              "    MAXX(",
+              "        TOPN(1, VALUES(DWH_Market[region]), SUM(DWH_Fact_Sales[profit]), DESC),",
+              "        DWH_Market[region]",
+              "    )",
+              ")"
+            ]
+          },
+          {
+            "name": "Total Sales by Market",
+            "expression": [
+              " ",
+              "CALCULATE(",
+              "    SUM(DWH_Fact_Sales[sales]),",
+              "    RELATEDTABLE(DWH_Market)",
+              ")"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DWH_Category",
+        "columns": [
+          {
+            "name": "Cat_ID",
+            "dataType": "int64",
+            "sourceColumn": "Cat_ID"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category"
+          },
+          {
+            "name": "sub_category",
+            "dataType": "string",
+            "sourceColumn": "sub_category"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/OmarNasr;SSAS\",",
+                "    dbo_DWH_Category = Source{[Schema=\"dbo\",Item=\"DWH_Category\"]}[Data]",
+                "in",
+                "    dbo_DWH_Category"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DWH_Customer",
+        "columns": [
+          {
+            "name": "Customer_ID",
+            "dataType": "int64",
+            "sourceColumn": "Customer_ID"
+          },
+          {
+            "name": "customer_name",
+            "dataType": "string",
+            "sourceColumn": "customer_name"
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/OmarNasr;SSAS\",",
+                "    dbo_DWH_Customer = Source{[Schema=\"dbo\",Item=\"DWH_Customer\"]}[Data]",
+                "in",
+                "    dbo_DWH_Customer"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DWH_Date",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month"
+          },
+          {
+            "name": "Day",
+            "dataType": "int64",
+            "sourceColumn": "Day"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "sourceColumn": "Quarter"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend"
+          },
+          {
+            "name": "DayName",
+            "dataType": "string",
+            "sourceColumn": "DayName"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName"
+          },
+          {
+            "name": "DayofWeek",
+            "dataType": "int64",
+            "sourceColumn": "DayofWeek"
+          },
+          {
+            "name": "WeekNo",
+            "dataType": "int64",
+            "sourceColumn": "WeekNo"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/OmarNasr;SSAS\",",
+                "    dbo_DWH_Date = Source{[Schema=\"dbo\",Item=\"DWH_Date\"]}[Data]",
+                "in",
+                "    dbo_DWH_Date"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DWH_Location",
+        "columns": [
+          {
+            "name": "Loc_id",
+            "dataType": "int64",
+            "sourceColumn": "Loc_id"
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country"
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "sourceColumn": "state"
+          },
+          {
+            "name": "postalCode",
+            "dataType": "int64",
+            "sourceColumn": "postalCode"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/OmarNasr;SSAS\",",
+                "    dbo_DWH_Location = Source{[Schema=\"dbo\",Item=\"DWH_Location\"]}[Data]",
+                "in",
+                "    dbo_DWH_Location"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DWH_Market",
+        "columns": [
+          {
+            "name": "Market_id",
+            "dataType": "int64",
+            "sourceColumn": "Market_id"
+          },
+          {
+            "name": "market",
+            "dataType": "string",
+            "sourceColumn": "market"
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region"
+          },
+          {
+            "name": "Loc_id",
+            "dataType": "int64",
+            "sourceColumn": "Loc_id"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/OmarNasr;SSAS\",",
+                "    dbo_DWH_Market = Source{[Schema=\"dbo\",Item=\"DWH_Market\"]}[Data]",
+                "in",
+                "    dbo_DWH_Market"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DWH_OrderPriority",
+        "columns": [
+          {
+            "name": "OrderPeriority_ID",
+            "dataType": "int64",
+            "sourceColumn": "OrderPeriority_ID"
+          },
+          {
+            "name": "order_priority",
+            "dataType": "string",
+            "sourceColumn": "order_priority"
+          },
+          {
+            "name": "priority_Value",
+            "dataType": "int64",
+            "sourceColumn": "priority_Value"
+          },
+          {
+            "name": "ship_mode",
+            "dataType": "string",
+            "sourceColumn": "ship_mode"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/OmarNasr;SSAS\",",
+                "    dbo_DWH_OrderPriority = Source{[Schema=\"dbo\",Item=\"DWH_OrderPriority\"]}[Data]",
+                "in",
+                "    dbo_DWH_OrderPriority"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DWH_Product",
+        "columns": [
+          {
+            "name": "product_id",
+            "dataType": "int64",
+            "sourceColumn": "product_id"
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name"
+          },
+          {
+            "name": "Cat_ID",
+            "dataType": "int64",
+            "sourceColumn": "Cat_ID"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/OmarNasr;SSAS\",",
+                "    dbo_DWH_Product = Source{[Schema=\"dbo\",Item=\"DWH_Product\"]}[Data]",
+                "in",
+                "    dbo_DWH_Product"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DWH_Fact_Sales",
+        "columns": [
+          {
+            "name": "Order_ID",
+            "dataType": "int64",
+            "sourceColumn": "Order_ID"
+          },
+          {
+            "name": "sales",
+            "dataType": "double",
+            "sourceColumn": "sales"
+          },
+          {
+            "name": "quantity",
+            "dataType": "int64",
+            "sourceColumn": "quantity"
+          },
+          {
+            "name": "discount",
+            "dataType": "double",
+            "sourceColumn": "discount"
+          },
+          {
+            "name": "profit",
+            "dataType": "double",
+            "sourceColumn": "profit"
+          },
+          {
+            "name": "shipping_cost",
+            "dataType": "double",
+            "sourceColumn": "shipping_cost"
+          },
+          {
+            "name": "OrderPeriority_ID",
+            "dataType": "int64",
+            "sourceColumn": "OrderPeriority_ID"
+          },
+          {
+            "name": "product_id",
+            "dataType": "int64",
+            "sourceColumn": "product_id"
+          },
+          {
+            "name": "Ship_DateKey",
+            "dataType": "int64",
+            "sourceColumn": "Ship_DateKey"
+          },
+          {
+            "name": "Order_DateKey",
+            "dataType": "int64",
+            "sourceColumn": "Order_DateKey"
+          },
+          {
+            "name": "Market_id",
+            "dataType": "int64",
+            "sourceColumn": "Market_id"
+          },
+          {
+            "name": "Customer_ID",
+            "dataType": "int64",
+            "sourceColumn": "Customer_ID"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/OmarNasr;SSAS\",",
+                "    dbo_DWH_Fact_Sales = Source{[Schema=\"dbo\",Item=\"DWH_Fact_Sales\"]}[Data]",
+                "in",
+                "    dbo_DWH_Fact_Sales"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "85c6bcbc-d663-47de-bc1e-90e4ce013536",
+        "fromTable": "DWH_Market",
+        "fromColumn": "Loc_id",
+        "toTable": "DWH_Location",
+        "toColumn": "Loc_id"
+      },
+      {
+        "name": "3b6bbee9-81f6-4535-9b27-b36857598dc1",
+        "fromTable": "DWH_Fact_Sales",
+        "fromColumn": "OrderPeriority_ID",
+        "toTable": "DWH_OrderPriority",
+        "toColumn": "OrderPeriority_ID"
+      },
+      {
+        "name": "3a4d2a12-b70e-483c-8972-76ce401f21a2",
+        "fromTable": "DWH_Fact_Sales",
+        "fromColumn": "product_id",
+        "toTable": "DWH_Product",
+        "toColumn": "product_id"
+      },
+      {
+        "name": "894578f5-fb67-4bc3-8ad5-e49261d38d91",
+        "fromTable": "DWH_Fact_Sales",
+        "fromColumn": "Order_DateKey",
+        "toTable": "DWH_Date",
+        "toColumn": "DateKey"
+      },
+      {
+        "name": "4ea62c79-56f2-4573-9836-c4b3dd246adc",
+        "fromTable": "DWH_Fact_Sales",
+        "fromColumn": "Ship_DateKey",
+        "toTable": "DWH_Date",
+        "toColumn": "DateKey",
+        "isActive": false
+      },
+      {
+        "name": "40759151-6c3d-40ed-a067-61e711089aca",
+        "fromTable": "DWH_Product",
+        "fromColumn": "Cat_ID",
+        "toTable": "DWH_Category",
+        "toColumn": "Cat_ID"
+      },
+      {
+        "name": "0d6cf27b-5963-4488-bd22-6eab65c134c2",
+        "fromTable": "DWH_Fact_Sales",
+        "fromColumn": "Market_id",
+        "toTable": "DWH_Market",
+        "toColumn": "Market_id"
+      },
+      {
+        "name": "f7df27ad-bf78-4c5e-a482-c37d337b04ca",
+        "fromTable": "DWH_Fact_Sales",
+        "fromColumn": "Customer_ID",
+        "toTable": "DWH_Customer",
+        "toColumn": "Customer_ID"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "700"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
